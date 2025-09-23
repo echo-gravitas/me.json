@@ -1,0 +1,7 @@
+{
+  "verbose": true,
+  "watch": ["*.js", "me.json"],
+  "env": {
+    "NODE_ENV": "development"
+  }
+}
