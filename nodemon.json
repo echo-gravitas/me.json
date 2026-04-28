@@ -1,6 +1,8 @@
 {
   "verbose": true,
-  "watch": ["*.js", "me.json"],
+  "watch": ["src/**/*.ts", "me.json", "schema.json", ".env*"],
+  "ext": "ts,json",
+  "exec": "tsx src/index.ts",
   "env": {
     "NODE_ENV": "development"
   }

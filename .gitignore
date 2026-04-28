@@ -2,6 +2,7 @@
 .idea
 node_modules
 *.code-workspace
+dist
 
 # Environment files
 .env*

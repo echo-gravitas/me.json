@@ -1,10 +1,79 @@
 import request from 'supertest';
-import { app, pool } from '../index.js';
+import { app, pool } from '../src/index.js';
+
+type TestUserData = {
+  personal_info: {
+    first_name: string;
+    last_name: string;
+    dob: string;
+    mbti: string;
+    height: { unit: string; value: number };
+    children: number;
+    maiden_name: string;
+    civil_status: string;
+    siblings: number;
+    blood_type: string;
+    quote: string;
+    middle_name: string;
+    citizenships: string[];
+    preferred_pronouns: string;
+    gender_identity: string;
+    biological_gender: string;
+  };
+  contact_info: {
+    email: Array<{ label: string; address: string }>;
+    phone: Array<{ label: string; number: string }>;
+    postal_address: {
+      zip: string;
+      city: string;
+      state: string;
+      country: string;
+      address1: string;
+      address2: string;
+    };
+    pgp_public_key: string;
+  };
+  interests: {
+    hobbies: string[];
+    special_interests: string[];
+    favorite_movies: string[];
+    favorite_artists: string[];
+    favorite_music_genres: string[];
+  };
+  online_profiles: Array<{ label: string; url: string }>;
+  memberships: Array<{ organization: string; role: string }>;
+  career: {
+    current_positions: Array<{
+      employer: string;
+      position: string;
+      from: string;
+      to: string;
+    }>;
+    previous_positions: Array<{
+      employer: string;
+      position: string;
+      from: string;
+      to: string;
+    }>;
+  };
+  skills: {
+    languages: Array<{ language: string; proficiency: string }>;
+    technical: {
+      programming_languages: string[];
+      frameworks: string[];
+      cloud_platforms: string[];
+      scripting_languages: string[];
+      markup_styles: string[];
+      databases: string[];
+      ux_ui: string[];
+    };
+  };
+};
 
 describe('API Endpoints', () => {
-  let testUserId;
+  let testUserId: string | undefined;
   // Test user data based on schema.json structure
-  const testUserData = {
+  const testUserData: TestUserData = {
     personal_info: {
       first_name: 'Test',
       last_name: 'User',
@@ -83,13 +152,13 @@ describe('API Endpoints', () => {
       .post('/add')
       .send(testUserData)
       .set('Content-Type', 'application/json');
-    testUserId = res.body.id;
+    testUserId = res.body.id as string;
   });
 
   afterAll(async () => {
     // Lösche den Test-User wieder aus der Datenbank
     if (testUserId) {
-      await pool.query('DELETE FROM users WHERE id = $1', [testUserId]);
+      await pool.query('DELETE FROM mejson_data WHERE id = $1', [testUserId]);
     }
     await pool.end();
   });
