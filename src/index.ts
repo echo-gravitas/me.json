@@ -56,15 +56,7 @@ const getErrorMessage = (error: unknown): string => {
   return String(error);
 };
 
-// Dynamically select the correct .env file based on NODE_ENV
-const envFile =
-  process.env.NODE_ENV === 'production'
-    ? '.env.production'
-    : process.env.NODE_ENV === 'test'
-      ? '.env.test'
-      : '.env.development';
-
-dotenv.config({ path: fs.existsSync(envFile) ? envFile : '.env' });
+dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -372,9 +364,7 @@ app.post('/add', async (req: Request, res: Response) => {
  */
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
-    logger.info(
-      `🚀 API is running on ${process.env.PORT} in ${process.env.NODE_ENV} mode`,
-    );
+    logger.info(`🚀 API is running on ${PORT}`);
   });
 }
 

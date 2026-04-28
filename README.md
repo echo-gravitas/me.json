@@ -38,7 +38,6 @@ environment variables:
 
 ```
 PORT=3000
-NODE_ENV=development  # or 'production' depending on the environment
 DB_USER=your_database_user
 DB_HOST=your_database_host
 DB_NAME=your_database_name
